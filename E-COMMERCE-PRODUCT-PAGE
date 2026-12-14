@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-Commerce Store</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <h2>My Online Store </h2>
+</header>
+<h1>Our Products</h1>
+<div class="container">
+    {% for product in products %}
+    <div class="product">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>Price: ₹{{ product.price }}</p>
+        <button onclick="alert('Product added to cart!')">
+            Add to Cart
+        </button>
+    </div>
+    {% endfor %}
+</div>
+</body>
+</html>
